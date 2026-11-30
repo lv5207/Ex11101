@@ -7,6 +7,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -88,15 +89,36 @@ Button btnViewSeries;
     private boolean isFieldInvalid(EditText et)
     {
         String t = et.getText().toString();
-        try {
-            int value = Integer.parseInt(t);
-            return false;
-        }
-        catch (NumberFormatException e)
+        int index = 0;
+        char c = ' ';
+
+        if(t.isEmpty())
         {
-            et.setHint("Please enter a valid number!");
+            Toast.makeText(this, "Enter a valid number!", Toast.LENGTH_SHORT).show();
             return true;
         }
+
+        if(t.charAt(0) == '-')
+        {
+            if(t.length() == 1)
+            {
+                Toast.makeText(this, "Enter a valid number!", Toast.LENGTH_SHORT).show();
+                return true;
+            }
+            index = 1;
+        }
+
+        for(int i = index; i < t.length(); i++)
+        {
+            c = t.charAt(i);
+            if(c < '0' || c > '9')
+            {
+                Toast.makeText(this, "Enter a valid number!", Toast.LENGTH_SHORT).show();
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
