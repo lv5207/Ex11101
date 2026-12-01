@@ -48,12 +48,11 @@ int base;
         lvSeries.setAdapter(adp);
 
         btnBack.setOnClickListener(new View.OnClickListener() {
-            @Override
-
             /**
              * Finish the intent and go back to the previous activity once the button is clicked
              * @param view The view which was clicked
              */
+            @Override
             public void onClick(View view) {
                 finish();
             }
